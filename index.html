@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Mastery Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="homeBtn" class="brand" aria-label="Back to dashboard">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">StudyHub</span>
+      </button>
+      <div class="stats-pill">
+        <span id="streakLabel">0</span> mastered
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard View -->
+    <section id="dashboardView">
+      <div class="hero">
+        <h1>Your courses</h1>
+        <p>Pick a skill to practice. Progress saves automatically in your browser.</p>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+    </section>
+
+    <!-- Practice Runner View -->
+    <section id="practiceView" class="hidden">
+      <div class="practice-header">
+        <button id="backBtn" class="link-btn">&larr; Back to courses</button>
+        <div class="progress-meta">
+          <span id="skillTitle"></span>
+          <span id="questionCounter"></span>
+        </div>
+        <div class="progress-track">
+          <div id="practiceProgress" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p id="questionPrompt" class="question-prompt"></p>
+        <div id="choicesList" class="choices-list"></div>
+
+        <button id="hintToggle" class="hint-toggle" type="button">
+          Stuck? Get a hint
+        </button>
+        <div id="hintBox" class="hint-box hidden"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+
+        <div class="card-actions">
+          <button id="checkBtn" class="btn btn-primary" disabled>Check</button>
+          <button id="nextBtn" class="btn btn-primary hidden">Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion Summary View -->
+    <section id="summaryView" class="hidden">
+      <div class="summary-card">
+        <div class="badge" id="summaryBadge">Skill practiced</div>
+        <h2 id="summaryTitle">Nice work!</h2>
+        <p id="summaryScore"></p>
+        <div class="card-actions">
+          <button id="retryBtn" class="btn btn-secondary">Try again</button>
+          <button id="doneBtn" class="btn btn-primary">Back to dashboard</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
